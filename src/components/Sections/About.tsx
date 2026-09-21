@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { aboutSection } from "@/data/data.texts";
 import AboutImageAnimation from "../Animation/AboutImageAnimation";
 import AboutContentAnimation from "../Animation/AboutContentAnimation";
@@ -5,52 +6,32 @@ import AboutIconsAnimation from "../Animation/AboutIconsAnimation";
 
 export default function About() {
   return (
-    <section
-      id="about"
-      className="relative min-h-screen flex justify-center py-16 px-4 md:px-8 overflow-hidden"
-    >
-      <div className="max-w-6xl w-full flex flex-col md:flex-row gap-8 md:gap-16">
-        {/* Left side image container with relative positioning */}
-        <div className="w-full md:w-1/2 flex justify-center relative">
-          {/* The portrait image */}
-          <AboutImageAnimation className="relative h-[700px] w-[600px] md:h-[800px] md:w-[650px]">
-            <img
-              src={aboutSection.image.src}
-              alt={aboutSection.image.alt}
-              style={{ objectFit: "cover", objectPosition: "center" }}
-              className="rounded-sm"
-            />
+    <section id="about" className="page-section overflow-hidden">
+      <div className="site-container grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <AboutImageAnimation className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] border-2 border-brand-orange shadow-[8px_8px_0_0_var(--color-brand-gold)]">
+            <Image src={aboutSection.image.src} alt={aboutSection.image.alt} fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" />
+            <div className="absolute inset-0 bg-brand-navy/20" />
+            <span aria-hidden="true" className="code-mark absolute right-6 top-5 text-5xl text-brand-cream">&lt;/&gt;</span>
+          </div>
 
-            {/* Technology icons column - absolute positioned on top right of image */}
-            <div className="absolute top-7 left-7 flex flex-col gap-4">
-              {aboutSection.techIcons.map((tech, index) => {
-                const IconComponent = tech.icon;
-                return (
-                  <AboutIconsAnimation key={index} index={index}>
-                    <IconComponent
-                      title={tech.name}
-                      className="text-stone-500 text-4xl md:text-5xl hover:text-primary-200 transition-colors cursor-pointer"
-                    />
-                  </AboutIconsAnimation>
-                );
-              })}
-            </div>
-          </AboutImageAnimation>
-        </div>
+          <div className="absolute -bottom-5 -right-3 flex max-w-[85%] flex-wrap gap-2 rounded-2xl border-2 border-brand-navy bg-brand-teal p-3 text-brand-navy shadow-[4px_4px_0_0_var(--color-brand-orange)] sm:-right-5 sm:p-4">
+            {aboutSection.techIcons.map((tech, index) => {
+              const Icon = tech.icon;
+              return (
+                <AboutIconsAnimation key={tech.name} index={index}>
+                  <Icon title={tech.name} className="size-6 sm:size-7" />
+                </AboutIconsAnimation>
+              );
+            })}
+          </div>
+        </AboutImageAnimation>
 
-        {/* Right side content */}
-        <AboutContentAnimation className="md:pt-8 w-full md:w-1/2 space-y-6 md:pl-4">
-          <h2 className="title-section">{aboutSection.title}</h2>
-
-          <p className="leading-relaxed text-justify">
-            {aboutSection.description}
-          </p>
-
-          <a
-            href={aboutSection.button.link}
-            className="inline-block uppercase tracking-wider textcolor-primary bg-zinc-800 hover:bg-zinc-700 transition-colors py-3 px-8"
-            download
-          >
+        <AboutContentAnimation className="lg:col-span-7">
+          <p className="eyebrow">Design + desenvolvimento</p>
+          <h2 className="section-title">{aboutSection.title}</h2>
+          <p className="section-intro max-w-3xl">{aboutSection.description}</p>
+          <a href={aboutSection.button.link} className="brand-button brand-button--outline mt-8" download>
             {aboutSection.button.text}
           </a>
         </AboutContentAnimation>

@@ -1,142 +1,152 @@
 @import "tailwindcss";
 
-/* Scroll suave global */
+@theme {
+  --color-brand-navy: #10101c;
+  --color-brand-gold: #e29d20;
+  --color-brand-orange: #dc4b0a;
+  --color-brand-orange-deep: #d46a00;
+  --color-brand-teal: #42b6a7;
+  --color-brand-cream: #efebe4;
+  --color-brand-muted: #cdcdcd;
+  --color-brand-ink: #10101c;
+  --font-sans: var(--font-bakbak-one);
+  --font-display: var(--font-bakbak-one);
+}
+
+:root {
+  color-scheme: dark;
+}
+
 html {
   scroll-behavior: smooth;
+  background: var(--color-brand-navy);
 }
 
-/* Offset para compensar header fixo */
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-brand-navy);
+  color: var(--color-brand-cream);
+  font-family: var(--font-sans);
+}
+
 section[id] {
-  scroll-margin-top: 80px;
+  scroll-margin-top: 96px;
 }
 
-@theme {
-  --color-primary-100: #b55327;
-  --color-primary-200: #8c2a2a;
+::selection {
+  background: var(--color-brand-teal);
+  color: var(--color-brand-navy);
+}
 
-  --color-secondary-100: #b4b832;
-  --color-secondary-200: #b4b802;
+@layer base {
+  * {
+    border-color: color-mix(in srgb, var(--color-brand-cream) 16%, transparent);
+  }
 
-  --color-accent-100: #1c7b7a;
-  --color-accent-200: #17c8e0;
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
 
-  --color-dark-100: #4b4b4b;
-  --color-dark-200: #333333;
-  --color-dark-300: #000000;
-  --color-main-gray-300: #797979;
-
-  --color-light-100: #ffffff;
-  --color-light-200: #f2f2f2;
-  --color-light-300: #e0e0e0;
-
-  --font-family-primary: "Montserrat", sans-serif;
-  --font-family-secondary: "Open Sans", sans-serif;
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--color-brand-teal);
+    outline-offset: 4px;
+  }
 }
 
 @layer components {
-  /*Reset base*/
-
-  h1 {
-    @apply text-5xl font-bold text-neutral-200;
+  .site-container {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
   }
 
-  h2 {
-    @apply text-3xl font-bold text-[var(--color-primary-100)] border-l-2 border-amber-500 pl-3 mb-10;
-    font-family: "Rufina", serif;
+  .page-section {
+    @apply relative py-20 sm:py-28 lg:py-36;
   }
 
-  h3 {
-    @apply text-2xl font-semibold text-neutral-300 border-b-2 border-stone-800 pb-3;
-    font-family: "Courier New", Courier, monospace;
+  .display-type {
+    font-family: var(--font-display);
+    @apply uppercase leading-[0.9] tracking-[-0.025em];
   }
 
-  h4 {
-    @apply text-xl font-bold;
+  .brand-wordmark {
+    @apply inline-flex items-baseline text-xl font-black tracking-[-0.06em] text-brand-cream sm:text-2xl;
   }
 
-  p {
-    @apply text-base;
+  .brand-wordmark strong {
+    @apply text-brand-gold;
   }
 
-  a {
-    @apply text-stone-300 cursor-pointer hover:text-[var(--color-primary-100)];
+  .code-mark {
+    font-family: "Courier New", monospace;
+    @apply font-black tracking-[-0.2em] text-brand-teal;
   }
 
-  button {
-    @apply cursor-pointer;
+  .eyebrow {
+    @apply flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-brand-teal sm:text-sm;
   }
 
-  /*Utilitarios*/
-
-  .textcolor-primary {
-    color: var(--color-primary-100);
+  .eyebrow::before {
+    content: "";
+    @apply h-0.5 w-8 bg-brand-teal;
   }
 
-  .textcolor-secondary {
-    @apply text-gray-500;
+  .section-title {
+    font-family: var(--font-display);
+    @apply mt-5 max-w-4xl text-4xl uppercase leading-[0.9] tracking-[-0.025em] text-brand-cream sm:text-6xl lg:text-7xl;
   }
 
-  .bg-primary {
-    @apply bg-stone-800;
+  .section-intro {
+    @apply mt-6 max-w-2xl text-base leading-relaxed text-brand-muted sm:text-lg;
   }
 
-  .bg-secondary {
-    @apply bg-stone-700;
+  .brand-button {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full border-2 border-brand-navy bg-brand-navy px-6 py-3 text-center text-sm font-extrabold uppercase tracking-[0.04em] text-brand-cream transition duration-200 hover:-translate-y-0.5 hover:bg-brand-teal hover:text-brand-navy sm:px-8;
   }
 
-  .border-primary {
-    @apply border-amber-300;
+  .brand-button--light {
+    @apply border-brand-navy bg-brand-cream text-brand-navy hover:bg-brand-teal;
   }
 
-  .border-secondary {
-    @apply border-gray-500;
+  .brand-button--outline {
+    @apply border-brand-cream bg-transparent text-brand-cream hover:border-brand-teal hover:bg-brand-teal hover:text-brand-navy;
   }
 
-  /* --- COMPONENTES --- */
-
-  .btn {
-    @apply inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium;
+  .brand-panel {
+    @apply rounded-[2rem] border-2 border-brand-orange bg-brand-gold p-6 text-brand-navy shadow-[6px_6px_0_0_var(--color-brand-orange)] sm:rounded-[2.75rem] sm:p-10;
   }
 
-  .btn-primary {
-    @apply text-white bg-amber-300 hover:bg-amber-400 focus:ring-2 focus:ring-offset-2 focus:ring-amber-500;
+  .brand-card {
+    @apply rounded-3xl border border-brand-cream/20 bg-brand-navy p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-teal;
   }
 
-  .btn-secondary {
-    @apply text-white bg-gray-500 hover:bg-gray-600 focus:ring-2 focus:ring-offset-2 focus:ring-gray-500;
+  .brand-tag {
+    @apply inline-flex rounded-full border-2 border-brand-navy bg-brand-teal px-4 py-2 text-sm font-extrabold text-brand-navy;
   }
 
-  .btn-outline {
-    @apply bg-transparent border-2;
+  .editorial-rule {
+    @apply flex items-center gap-4 text-xs font-bold uppercase tracking-[0.16em] text-brand-cream/80;
   }
 
-  .btn-outline-primary {
-    @apply border-amber-300 hover:bg-amber-300 hover:text-white focus:ring-2 focus:ring-offset-2 focus:ring-amber-500;
+  .editorial-rule::before,
+  .editorial-rule::after {
+    content: "";
+    @apply h-0.5 flex-1 bg-brand-teal;
   }
 
-  .btn-outline-secondary {
-    @apply text-gray-500 border-gray-500 hover:bg-gray-500 hover:text-white focus:ring-2 focus:ring-offset-2 focus:ring-gray-500;
+  .nav-link {
+    @apply text-sm font-bold uppercase tracking-[0.08em] text-brand-cream/75 transition hover:text-brand-teal;
   }
+}
 
-  .separator {
-    @apply border-t border-gray-300 my-4;
-  }
-
-  /* Fontes Customizadas */
-  
-  .font-mono {
-    font-family: "Courier New", Courier, monospace;
-  }
-
-  .rufina-regular {
-    font-family: "Rufina", serif;
-    font-weight: 400;
-    font-style: normal;
-  }
-
-  .rufina-bold {
-    font-family: "Rufina", serif;
-    font-weight: 700;
-    font-style: normal;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

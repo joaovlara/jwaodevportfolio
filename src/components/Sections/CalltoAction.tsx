@@ -1,66 +1,47 @@
 "use client";
 
-import Link from "next/link";
 import { CtaSection } from "@/data/data.texts";
 import SequentialFadeUp from "@/components/Animation/SequentialFadeUp";
 
-export default function Contact() {
+export default function CalltoAction() {
   const { title, description, contact, social, button } = CtaSection;
 
   return (
-    <section
-      id="contact"
-      className="min-h-[70vh] flex flex-col items-center justify-center bg-linear-to-t from-stone-950"
-    >
-      <div className="container relative p-5 space-y-3">
-        <SequentialFadeUp staggerDelay={0.4} duration={0.6}>
-          <h2 className="textcolor-primary mb-10 uppercase">{title}</h2>
+    <section id="contact" className="page-section">
+      <div className="site-container">
+        <SequentialFadeUp className="brand-panel overflow-hidden" staggerDelay={0.15} duration={0.55}>
+          <div className="flex items-center justify-between gap-6">
+            <p className="eyebrow !text-brand-navy before:!bg-brand-navy">Bora criar?</p>
+            <span aria-hidden="true" className="code-mark text-4xl !text-brand-navy sm:text-6xl">&lt;/&gt;</span>
+          </div>
 
-          <h3 className="leading-tight mb-16 text-neutral-200 text-4xl">
-            {description}
-          </h3>
+          <h2 className="display-type mt-10 max-w-4xl text-4xl text-brand-navy sm:text-6xl lg:text-7xl">{title}</h2>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-brand-navy sm:text-xl">{description}</p>
 
-          <SequentialFadeUp
-            className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-16"
-            staggerDelay={0.3}
-            duration={0.5}
-          >
-            {/* Coluna 1 - Contato */}
+          <div className="mt-12 grid gap-8 border-t-2 border-brand-navy/25 pt-8 md:grid-cols-3 md:gap-10">
             <div>
-              <h4 className="uppercase tracking-wider mb-4">{contact.title}</h4>
-              <div className="space-y-2">
-                <p>{contact.email}</p>
-                <p>{contact.phone}</p>
-              </div>
+              <h3 className="text-xs font-extrabold uppercase tracking-[0.13em]">{contact.title}</h3>
+              <a href={`mailto:${contact.email}`} className="mt-4 block break-all font-bold hover:text-brand-orange">{contact.email}</a>
+              <a href={`tel:${contact.phone}`} className="mt-1 block font-bold hover:text-brand-orange">{contact.phone}</a>
             </div>
 
             <div>
-              <h4 className="uppercase tracking-wider mb-4">{social.title}</h4>
-              <div className="flex flex-wrap gap-6 mt-4 md:mt-0">
-                {CtaSection.social.socialLinks.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.name}
-                  >
-                    {social.name}
+              <h3 className="text-xs font-extrabold uppercase tracking-[0.13em]">{social.title}</h3>
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                {social.socialLinks.map((socialLink) => (
+                  <a key={socialLink.name} href={socialLink.url} target="_blank" rel="noopener noreferrer" className="font-bold hover:text-brand-orange">
+                    {socialLink.name}
                   </a>
                 ))}
               </div>
             </div>
 
-            {/* Coluna 3 - Botão */}
-            <div>
-              <Link href={button.link}>
-                <div className="bg-zinc-800 hover:bg-zinc-700 textcolor-primary-500 uppercase tracking-widest py-4 px-8 text-center transition-colors">
-                  {button.text}
-                </div>
-              </Link>
+            <div className="flex items-end md:justify-end">
+              <a href={button.link} target="_blank" rel="noopener noreferrer" className="brand-button w-full md:w-auto">
+                {button.text}
+              </a>
             </div>
-
-          </SequentialFadeUp>
+          </div>
         </SequentialFadeUp>
       </div>
     </section>

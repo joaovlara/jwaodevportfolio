@@ -1,13 +1,33 @@
 // Centraliza todos os textos das sessões e componentes do projeto
 
-import { FaReact, FaNodeJs, FaJs, FaHtml5, FaCss3Alt, FaLinkedin, FaGithub, FaInstagram, FaWhatsapp , FaAws} from "react-icons/fa";
-import { SiTailwindcss, SiNextdotjs, SiAdobecreativecloud } from "react-icons/si";
+import {
+  FaReact,
+  FaNodeJs,
+  FaJs,
+  FaHtml5,
+  FaCss3Alt,
+  FaLinkedin,
+  FaGithub,
+  FaInstagram,
+  FaWhatsapp,
+  FaAws,
+} from "react-icons/fa";
+import { SiTailwindcss, SiNextdotjs } from "react-icons/si";
+import { GrAdobeCreativeCloud } from "react-icons/gr";
 
 export const socialLinks = [
-  { name: "Github", icon: FaGithub, url: "https://github.com/joaovlara"},
-  { name: "WhatsApp", icon: FaWhatsapp, url:"https://wa.me/5541998205576"},
-  { name: "Linkedin", icon: FaLinkedin, url: "https://www.linkedin.com/in/joaovlara/"},
-  // { name: "Instagram", icon: FaInstagram, url: "https://instagram.com" },
+  { name: "Github", icon: FaGithub, url: "https://github.com/joaovlara" },
+  { name: "WhatsApp", icon: FaWhatsapp, url: "https://wa.me/5541998205576" },
+  {
+    name: "Linkedin",
+    icon: FaLinkedin,
+    url: "https://www.linkedin.com/in/joaovlara/",
+  },
+  {
+    name: "Instagram",
+    icon: FaInstagram,
+    url: "https://www.instagram.com/code.jota/",
+  },
 ];
 
 export const aboutSection = {
@@ -26,7 +46,7 @@ export const aboutSection = {
     { icon: FaHtml5, name: "HTML5" },
     { icon: FaCss3Alt, name: "CSS3" },
     { icon: FaAws, name: "AWS" },
-    { icon: SiAdobecreativecloud, name: "Adobe Creative Cloud" },
+    { icon: GrAdobeCreativeCloud, name: "Adobe Creative Cloud" },
   ],
   button: {
     text: "DOWNLOAD CV",

@@ -1,46 +1,37 @@
 import type { Metadata } from "next";
 
+const siteUrl = "https://jwaodev.com.br";
+const previewImage = `${siteUrl}/preview.png`;
+
 export const seoConfig: Metadata = {
-  title: "Jwao | Desenvolvedor Web Freelancer",
+  title: "code.JOTA | Desenvolvimento Web & Design",
   description:
-    "Portfólio de Jwao, desenvolvedor web freelancer especializado em websites comerciais, landing pages e portfólios profissionais com Next.js e TailwindCSS.",
+    "code.JOTA cria websites, landing pages e experiências digitais que unem design, tecnologia e resultado.",
   keywords: [
-    "Desenvolvedor Web Freelancer",
+    "Desenvolvimento Web",
+    "Web Design",
     "Criação de Websites Comerciais",
     "Landing Pages Responsivas",
-    "Portfólios Profissionais",
     "Sites Institucionais",
     "Next.js",
-    "ReactJs", 
     "React",
-    "Desenvolvimento web front end",
-    "TailwindCSS",
     "Desenvolvedor Front-End",
     "Freelancer Curitiba",
-    "Jwao",
+    "code.JOTA",
   ],
   openGraph: {
-    title: "Jwao | Desenvolvedor Web Freelancer",
-    description:
-      "Criação de websites, landing pages e portfólios profissionais com Next.js e TailwindCSS.",
-    url: "https://jwaodev.com.br",
-    siteName: "Portfólio Jwao",
-    images: [
-      {
-        url: "https://jwaodev.com.br/preview.png",
-        width: 1200,
-        height: 630,
-        alt: "Portfólio de Jwao - Desenvolvedor Web Freelancer",
-      },
-    ],
+    title: "code.JOTA | Desenvolvimento Web & Design",
+    description: "Websites, landing pages e experiências digitais com design, tecnologia e resultado.",
+    url: siteUrl,
+    siteName: "code.JOTA",
+    images: [{ url: previewImage, width: 1200, height: 630, alt: "code.JOTA - Desenvolvimento Web & Design" }],
     locale: "pt_BR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jwao | Desenvolvedor Web Freelancer",
-    description:
-      "Websites, landing pages e portfólios profissionais com Next.js e TailwindCSS.",
-    images: ["https://jwaodev.com.br/preview.png"],
+    title: "code.JOTA | Desenvolvimento Web & Design",
+    description: "Websites, landing pages e experiências digitais com design, tecnologia e resultado.",
+    images: [previewImage],
   },
 };
