@@ -15,7 +15,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-br">
-      <body className="overflow-x-hidden antialiased">
+      <body suppressHydrationWarning className="overflow-x-hidden antialiased">
         <Header />
         {children}
         <Footer />

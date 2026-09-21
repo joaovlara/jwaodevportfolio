@@ -3,6 +3,8 @@ import { aboutSection } from "@/data/data.texts";
 import FadeUpAnimation from "../Animation/FadeUpAnimation";
 
 export default function About() {
+  const [firstHeadingLine, secondHeadingLine, thirdHeadingLine] = aboutSection.heading;
+
   return (
     <section
       id="about"
@@ -11,10 +13,9 @@ export default function About() {
       <div className="site-container">
         <FadeUpAnimation>
           <div className="flex flex-col justify-between gap-6 border-b border-brand-dark/20 pb-7 sm:flex-row sm:items-end">
-            <p className="eyebrow text-brand-orange">Sobre code.JOTA</p>
+            <p className="eyebrow text-black">{aboutSection.eyebrow}</p>
             <p className="max-w-xs text-sm leading-relaxed text-brand-dark/60">
-              Estratégia, design e desenvolvimento para transformar boas ideias
-              em presença digital.
+              {aboutSection.intro}
             </p>
           </div>
         </FadeUpAnimation>
@@ -25,10 +26,10 @@ export default function About() {
               className="font-black uppercase leading-[0.84] tracking-[-0.075em] text-brand-dark"
               style={{ fontSize: "clamp(3.7rem, 8.2vw, 8.5rem)" }}
             >
-              Não é só
+              {firstHeadingLine}
               <br />
-              <span className="text-brand-orange">um site.</span>
-              <br />É presença.
+              <span className="text-brand-orange">{secondHeadingLine}</span>
+              <br />{thirdHeadingLine}
             </h2>
           </FadeUpAnimation>
 
@@ -60,16 +61,16 @@ export default function About() {
               />
               <div className="absolute inset-0 bg-brand-orange/20 mix-blend-multiply" />
               <p className="absolute bottom-6 left-6 ui-label text-brand-light/80">
-                Design com intenção
+                {aboutSection.imageCaption[0]}
                 <br />
-                Tecnologia com clareza
+                {aboutSection.imageCaption[1]}
               </p>
             </div>
 
             <div className="flex flex-col justify-between p-6 text-brand-light sm:p-10">
               <div>
                 <p className="ui-label text-brand-teal">
-                  Ferramentas que movem o projeto
+                  {aboutSection.techTitle}
                 </p>
                 <div className="mt-8 border-t border-brand-light/20">
                   {aboutSection.techIcons.map((tech) => {
@@ -92,8 +93,7 @@ export default function About() {
                 </div>
               </div>
               <p className="mt-10 max-w-sm text-sm leading-relaxed text-brand-gray">
-                Uma combinação flexível de repertório visual, código e
-                ferramentas para entregar experiências sólidas.
+                {aboutSection.closingDescription}
               </p>
             </div>
           </div>

@@ -1,8 +1,11 @@
 "use client";
 
 import HeroAnimation from "../Animation/HeroAnimation";
+import { heroSection } from "@/data/data.texts";
 
 export default function Hero() {
+  const [firstTitleLine, secondTitleLine, accentTitleLine] = heroSection.title;
+
   return (
     <section id="hero" className="relative overflow-hidden bg-brand-dark">
       <div
@@ -13,37 +16,35 @@ export default function Hero() {
       </div>
       <HeroAnimation className="site-container section-space relative grid min-h-[calc(100svh-5rem)] content-center gap-12">
         <div className="flex items-center justify-between border-b border-brand-light/20 pb-4">
-          <p className="eyebrow">Web dev · Web design</p>
-          <p className="ui-label text-brand-gray">Curitiba, BR</p>
+          <p className="eyebrow">{heroSection.eyebrow}</p>
+          <p className="ui-label text-brand-gray">{heroSection.location}</p>
         </div>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end">
           <div>
             <h1 className="display-title">
-              Sites modernos
+              {firstTitleLine}
               <br />
-              para marcas
+              {secondTitleLine}
               <br />
-              <span className="text-brand-yellow">modernas.</span>
+              <span className="text-brand-yellow">{accentTitleLine}</span>
             </h1>
             <p className="mt-8 max-w-xl text-base leading-relaxed text-brand-gray sm:text-lg">
-              Desenvolvo websites que unem design, tecnologia e estratégia para
-              transformar sua presença digital.
+              {heroSection.description}
             </p>
           </div>
           <div className="rounded-panel border border-brand-light/20 p-5 lg:mb-2">
-            <p className="ui-label text-brand-teal">Presença digital</p>
+            <p className="ui-label text-brand-teal">{heroSection.panelTitle}</p>
             <p className="mt-8 text-sm leading-relaxed text-brand-gray">
-              Alta performance, interfaces com personalidade e resultados que
-              dão para medir.
+              {heroSection.panelDescription}
             </p>
           </div>
         </div>
         <div className="flex flex-col gap-6 border-t border-brand-light/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <a href="#contact" className="brand-button w-fit">
-            Me conte sua ideia <span aria-hidden="true">→</span>
+            {heroSection.buttonText} <span aria-hidden="true">→</span>
           </a>
           <p className="ui-label text-brand-light/50">
-            Scroll para explorar <span className="ml-2 text-brand-teal">↓</span>
+            {heroSection.scrollLabel} <span className="ml-2 text-brand-teal">↓</span>
           </p>
         </div>
       </HeroAnimation>

@@ -4,21 +4,21 @@ import SequentialFadeUp from "@/components/Animation/SequentialFadeUp";
 
 export default function Works() {
   const { projects } = workSection;
+  const [firstHeadingLine, accentHeadingLine] = workSection.heading;
   return (
     <section id="portfolio" className="section-space bg-brand-dark">
       <div className="site-container">
         <div className="flex flex-col justify-between gap-8 border-b border-brand-light/20 pb-10 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow">Projetos selecionados</p>
+            <p className="eyebrow">{workSection.eyebrow}</p>
             <h2 className="section-title mt-7">
-              Trabalho que
+              {firstHeadingLine}
               <br />
-              <span className="text-brand-yellow">aparece.</span>
+              <span className="text-brand-yellow">{accentHeadingLine}</span>
             </h2>
           </div>
           <p className="max-w-sm text-base leading-relaxed text-brand-gray">
-            Cada entrega combina uma identidade visual própria com uma
-            experiência objetiva e responsiva.
+            {workSection.description}
           </p>
         </div>
         <SequentialFadeUp
@@ -36,7 +36,7 @@ export default function Works() {
                 <div className="relative aspect-[3/2] overflow-hidden rounded-panel bg-brand-light/10">
                   <Image
                     src={project.image}
-                    alt={`Projeto: ${project.title}`}
+                    alt={project.alt}
                     fill
                     sizes="(min-width: 768px) 50vw, 100vw"
                     className="object-cover transition duration-500 group-hover:scale-[1.035]"
