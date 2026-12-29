@@ -17,7 +17,7 @@ export default function Hero() {
           Web & Front-End <br />
         </h1>
         <h3 className=" pl-3 md:text-lg pt-10 font-mono border-none text-neutral-400">
-          Design, Intefaces e aplicações para Web e Mobile
+          Design, Interfaces e aplicações para Web e Mobile
         </h3>
         <h3 className="md:text-3xl font-mono textcolor-primary border-none">
           &lt;/&gt;

@@ -1,7 +1,7 @@
 // Centraliza todos os textos das sessões e componentes do projeto
 
 import { FaReact, FaNodeJs, FaJs, FaHtml5, FaCss3Alt, FaLinkedin, FaGithub, FaInstagram, FaWhatsapp , FaAws} from "react-icons/fa";
-import { SiTailwindcss, SiNextdotjs, SiAdobecreativecloud } from "react-icons/si";
+import { SiTailwindcss, SiNextdotjs } from "react-icons/si";
 
 export const socialLinks = [
   { name: "Github", icon: FaGithub, url: "https://github.com/joaovlara"},
@@ -26,7 +26,7 @@ export const aboutSection = {
     { icon: FaHtml5, name: "HTML5" },
     { icon: FaCss3Alt, name: "CSS3" },
     { icon: FaAws, name: "AWS" },
-    { icon: SiAdobecreativecloud, name: "Adobe Creative Cloud" },
+    // { icon: SiAdobecreativecloud, name: "Adobe Creative Cloud" },
   ],
   button: {
     text: "DOWNLOAD CV",
